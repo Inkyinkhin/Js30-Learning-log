@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS + CSS clock</title>
+    <link rel="icon" href="https://fav.farm/✅" />
+</head>
+<body>
+    <div class="clock">
+        <div class="clock-face">
+            <div class="hour-hand"></div>
+            <div class="minute-hand"></div>
+            <div class="second-hand"></div>
+            <div class="date"></div>
+        </div>
+    </div>
+
+
+    <style>
+        html{
+            background-color: rgb(239, 235, 224);
+            font-family: 'helvetica neue';
+            text-align: center;
+            font-size: 10px;
+        }
+
+        body{
+            margin: 0;
+            font-size: 2rem;
+            display: flex;
+            flex: 1;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .clock{
+            width: 30rem; 
+            height: 30rem;
+            border: 20px solid rgb(253, 173, 102);
+            border-radius: 50%;
+            margin: 50px auto;
+            position: relative;
+            padding: 2rem;
+            box-shadow: 
+                0 0 0 4px rgba(117, 175, 196, 0.1),
+                inset 0 0 0 3px #EFEFEF,
+                inset 0 0 10px black,
+                0 0 10px rgba(88, 129, 147, 0.2);
+        }
+
+        .clock-face {
+            position: relative;
+            /*background-color: rgb(159, 159, 129);*/
+            width: 100%;
+            height: 100%;
+            transform: translateY(-3px);/*account for the height of the clock hand */
+        
+        }
+
+        .date{
+            position: absolute;
+            left: 65%;
+            top: 46%;
+           
+            min-width: 40px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: hsl(204, 37%, 86%);
+            color: rgb(123, 123, 100);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            z-index: 3;
+        }
+
+
+        .hour-hand{
+            width: 25%;
+            left: 25%;
+            height: 6px;
+            position: absolute;
+            top: 50%;
+            background-color: rgb(159, 159, 129);
+            transform-origin: 100%;
+            transform: rotate(90deg);
+            transition: all 0.05s;
+            transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+        }
+        
+         .second-hand{
+            width: 40%;
+            left: 10%;
+            height: 2px;
+            position: absolute;
+            top: 50%;
+            background-color: rgb(159, 159, 129);
+            transform-origin: 100%;
+            transform: rotate(90deg);
+            transition: all 0.05s;
+            transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+        }
+
+        .minute-hand{
+            width: 30%;
+            left: 20%;
+            height: 4px;
+            position: absolute;
+            top: 50%;
+            background-color: rgb(159, 159, 129);
+            transform-origin: 100%;
+            transform: rotate(90deg);
+            transition: all 0.05s;
+            transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+        }
+
+        .number{
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2b2527;
+            z-index: 1;
+        }
+
+        
+
+
+
+
+    </style>
+
+    <script>
+
+        //setting the clock hand on the clock face
+        const secondHand = document.querySelector('.second-hand');
+        const minuteHand = document.querySelector('.minute-hand');
+        const hourHand = document.querySelector('.hour-hand');
+        
+        function setTime(){
+        const now = new Date();
+
+        const seconds = now.getSeconds();
+        const secondsDegrees = (( seconds /60 )* 360 )+90;
+        secondHand.style.transform = `rotate(${secondsDegrees}deg)`;
+
+        const mins = now.getMinutes();
+        const minsDegrees = ((mins/60)*360) + ((seconds / 60)*6) + 90;
+        minuteHand.style.transform = `rotate(${minsDegrees}deg)`;
+
+        const hours = now.getHours();
+        const hoursDegrees = ((hours/12)*360) + ((mins / 60)*30) + 90;
+        hourHand.style.transform = `rotate(${hoursDegrees}deg)`;
+    
+        }
+
+         setInterval(setTime, 1000);
+         setTime();
+
+         //setting the number on the clock face
+         const clockFace = document.querySelector(".clock-face")
+        
+         for(let n=1; n<= 12; n++){
+            const num = document.createElement('div');
+            num.className = 'number';
+            num.textContent = n ;
+
+            const angle = (n/12)*2 * Math.PI - Math.PI/2; //12 at top
+            const radius = 120;
+            const x = Math.cos(angle)* radius;
+            const y = Math.sin(angle)* radius;
+
+            num.style.left = `calc(50% + ${x}px)`;
+            num.style.top =`calc(50% + ${y}px)`;
+        
+            clockFace.appendChild(num);
+         }
+        
+         //setting the date box on the clock face
+         const datebox = document.querySelector(".date");
+
+         function setDate(){
+            if(!datebox) return;
+            const now = new Date();
+
+            datebox.textContent = now.toLocaleDateString(undefined, {
+                day: '2-digit',
+                month: 'short'
+            });
+         }
+
+         setDate();
+         setInterval(setDate, 60*1000);
+
+
+    </script>
+
+
+
+
+
+
+</body>
+</html>
